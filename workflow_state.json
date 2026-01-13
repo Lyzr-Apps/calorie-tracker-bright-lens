@@ -1,0 +1,18 @@
+{
+  "workflow_id": "calorietrack_nutrition_workflow",
+  "app_name": "CalorieTrack",
+  "status": "ready",
+  "agents": [
+    {
+      "agent_id": "6965e80ac831c63e265e0bdb",
+      "agent_name": "Nutrition Tracking Agent",
+      "status": "created",
+      "response_schema_saved": true,
+      "tested": true
+    }
+  ],
+  "total_agents": 1,
+  "agents_created": 1,
+  "schemas_saved": 1,
+  "last_updated": "2026-01-13T00:00:00Z"
+}

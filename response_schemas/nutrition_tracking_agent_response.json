@@ -1,0 +1,256 @@
+{
+  "agent_name": "Nutrition Tracking Agent",
+  "agent_id": "6965e80ac831c63e265e0bdb",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes food descriptions and returns nutrition data including calories, macros, micronutrients, daily progress tracking, and personalized insights",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "meal_log": {
+        "food_items": [
+          {
+            "name": "string",
+            "portion": "string",
+            "calories": "number",
+            "macros": {
+              "protein_g": "number",
+              "carbs_g": "number",
+              "fats_g": "number"
+            },
+            "micronutrients": {
+              "fiber_g": "number",
+              "sodium_mg": "number",
+              "sugar_g": "number"
+            }
+          }
+        ],
+        "total_calories": "number",
+        "total_macros": {
+          "protein_g": "number",
+          "carbs_g": "number",
+          "fats_g": "number"
+        }
+      },
+      "daily_progress": {
+        "calories_consumed": "number",
+        "calories_goal": "number",
+        "progress_percentage": "number",
+        "macros_consumed": {
+          "protein_g": "number",
+          "carbs_g": "number",
+          "fats_g": "number"
+        }
+      },
+      "insights": [
+        "string"
+      ],
+      "suggestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "meal_log": {
+        "food_items": [
+          {
+            "name": "Oatmeal",
+            "portion": "1 cup cooked",
+            "calories": 150,
+            "macros": {
+              "protein_g": 6,
+              "carbs_g": 27,
+              "fats_g": 3
+            },
+            "micronutrients": {
+              "fiber_g": 4,
+              "sodium_mg": 2,
+              "sugar_g": 1
+            }
+          },
+          {
+            "name": "Banana",
+            "portion": "1 medium",
+            "calories": 105,
+            "macros": {
+              "protein_g": 1,
+              "carbs_g": 27,
+              "fats_g": 0
+            },
+            "micronutrients": {
+              "fiber_g": 3,
+              "sodium_mg": 1,
+              "sugar_g": 14
+            }
+          },
+          {
+            "name": "Almonds",
+            "portion": "10 whole (about 0.5 oz)",
+            "calories": 80,
+            "macros": {
+              "protein_g": 3,
+              "carbs_g": 3,
+              "fats_g": 7
+            },
+            "micronutrients": {
+              "fiber_g": 2,
+              "sodium_mg": 0,
+              "sugar_g": 1
+            }
+          },
+          {
+            "name": "Coffee with milk",
+            "portion": "1 cup coffee with 2 tbsp 2% milk",
+            "calories": 20,
+            "macros": {
+              "protein_g": 1,
+              "carbs_g": 2,
+              "fats_g": 1
+            },
+            "micronutrients": {
+              "fiber_g": 0,
+              "sodium_mg": 15,
+              "sugar_g": 2
+            }
+          }
+        ],
+        "total_calories": 355,
+        "total_macros": {
+          "protein_g": 11,
+          "carbs_g": 59,
+          "fats_g": 11
+        }
+      },
+      "daily_progress": {
+        "calories_consumed": 355,
+        "calories_goal": 2000,
+        "progress_percentage": 18,
+        "macros_consumed": {
+          "protein_g": 11,
+          "carbs_g": 59,
+          "fats_g": 11
+        }
+      },
+      "insights": [
+        "This breakfast is high in fiber and offers slow-digesting carbohydrates for sustained energy.",
+        "Banana adds potassium, while almonds provide healthy fats and vitamin E.",
+        "Protein content is moderate \u2014 consider increasing if you want a more filling breakfast."
+      ],
+      "suggestions": [
+        "Add Greek yogurt or a scoop of protein powder to boost the protein content.",
+        "You are off to a good start\u2014consider veggies or more protein in your next meal for overall nutrient balance today."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Nutrition Tracking Agent",
+      "timestamp": "2024-06-20T09:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-13T06:37:58.279616",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "meal_log": {
+        "food_items": [
+          {
+            "name": "Oatmeal",
+            "portion": "1 cup cooked",
+            "calories": 150,
+            "macros": {
+              "protein_g": 6,
+              "carbs_g": 27,
+              "fats_g": 3
+            },
+            "micronutrients": {
+              "fiber_g": 4,
+              "sodium_mg": 2,
+              "sugar_g": 1
+            }
+          },
+          {
+            "name": "Banana",
+            "portion": "1 medium",
+            "calories": 105,
+            "macros": {
+              "protein_g": 1,
+              "carbs_g": 27,
+              "fats_g": 0
+            },
+            "micronutrients": {
+              "fiber_g": 3,
+              "sodium_mg": 1,
+              "sugar_g": 14
+            }
+          },
+          {
+            "name": "Almonds",
+            "portion": "10 whole (about 0.5 oz)",
+            "calories": 80,
+            "macros": {
+              "protein_g": 3,
+              "carbs_g": 3,
+              "fats_g": 7
+            },
+            "micronutrients": {
+              "fiber_g": 2,
+              "sodium_mg": 0,
+              "sugar_g": 1
+            }
+          },
+          {
+            "name": "Coffee with milk",
+            "portion": "1 cup coffee with 2 tbsp 2% milk",
+            "calories": 20,
+            "macros": {
+              "protein_g": 1,
+              "carbs_g": 2,
+              "fats_g": 1
+            },
+            "micronutrients": {
+              "fiber_g": 0,
+              "sodium_mg": 15,
+              "sugar_g": 2
+            }
+          }
+        ],
+        "total_calories": 355,
+        "total_macros": {
+          "protein_g": 11,
+          "carbs_g": 59,
+          "fats_g": 11
+        }
+      },
+      "daily_progress": {
+        "calories_consumed": 355,
+        "calories_goal": 2000,
+        "progress_percentage": 18,
+        "macros_consumed": {
+          "protein_g": 11,
+          "carbs_g": 59,
+          "fats_g": 11
+        }
+      },
+      "insights": [
+        "This breakfast is high in fiber and offers slow-digesting carbohydrates for sustained energy.",
+        "Banana adds potassium, while almonds provide healthy fats and vitamin E.",
+        "Protein content is moderate \u2014 consider increasing if you want a more filling breakfast."
+      ],
+      "suggestions": [
+        "Add Greek yogurt or a scoop of protein powder to boost the protein content.",
+        "You are off to a good start\u2014consider veggies or more protein in your next meal for overall nutrient balance today."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Nutrition Tracking Agent",
+      "timestamp": "2024-06-20T09:15:00Z"
+    }
+  },
+  "test_passed": true
+}

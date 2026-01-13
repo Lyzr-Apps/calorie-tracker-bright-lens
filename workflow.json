@@ -1,0 +1,87 @@
+{
+  "workflow_id": "calorietrack_nutrition_workflow",
+  "app_name": "CalorieTrack",
+  "description": "Single-agent nutrition tracking workflow for meal logging and analysis",
+  "pattern": "Single Agent",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "data": {
+        "description": "User provides food description or nutrition query",
+        "trigger": "Chat input or 'Log Meal' button on Dashboard"
+      }
+    },
+    {
+      "id": "nutrition_tracking_agent",
+      "type": "Agent",
+      "label": "Nutrition Tracking Agent",
+      "nodeCategory": "agent",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "data": {
+        "agent_id": "6965e80ac831c63e265e0bdb",
+        "agent_name": "Nutrition Tracking Agent",
+        "description": "Analyzes food descriptions to estimate calories, macronutrients (protein, carbs, fats), and micronutrients. Logs meals, tracks daily progress against user goals, provides nutrition insights, and answers diet-related questions",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "response_schema": "response_schemas/nutrition_tracking_agent_response.json"
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Nutrition Response",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "data": {
+        "description": "Returns structured nutrition data with meal log, daily progress, insights, and suggestions"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_input_to_agent",
+      "source": "user_input",
+      "target": "nutrition_tracking_agent",
+      "label": "Food description",
+      "type": "default"
+    },
+    {
+      "id": "edge_agent_to_output",
+      "source": "nutrition_tracking_agent",
+      "target": "response_output",
+      "label": "Nutrition data",
+      "type": "default"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6965e80ac831c63e265e0bdb",
+      "name": "Nutrition Tracking Agent",
+      "type": "Single",
+      "role": "Nutrition Analysis and Tracking Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Chat input or 'Log Meal' button on Dashboard",
+      "response_schema_file": "response_schemas/nutrition_tracking_agent_response.json"
+    }
+  ],
+  "created_at": "2026-01-13T00:00:00Z",
+  "updated_at": "2026-01-13T00:00:00Z"
+}
